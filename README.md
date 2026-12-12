@@ -82,5 +82,6 @@ and soundness lemma; `Rup.lean` and the symmetry breaking carry over.
 
 ## Author
 
-Ivan Chupryna. ML tools were used to automate data processing and computations. Claude
+Ivan Chupryna. The author's own scripts, including an ML-based method of his own, automated data
+processing and enumeration. Claude
 (Anthropic) helped review the proof, port it to Lean v4.35.0-rc2 and write the documentation.

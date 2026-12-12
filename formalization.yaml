@@ -86,15 +86,16 @@ status:
 
 automation:
   methods:
-    - method: copilot
-      models: ["AUTHOR: fill in the ML tools and models used"]
+    - method: other
+      models: []
       framework: "n/a"
       tool_setup: >-
         The author designed the method (SAT encoding, symmetry breaking, the parameter bound and
-        the kernel-checked RUP checker) and wrote the formalization. ML tools were used to
-        automate data processing and fast computations.
+        the kernel-checked RUP checker) and wrote the formalization. The author's own scripts,
+        including an ML-based method of his own, automated data processing and enumeration.
+        No third-party AI model was used for this part.
       cost:
-        wall_time: "AUTHOR: fill in"
+        wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "n/a"
