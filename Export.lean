@@ -1,4 +1,9 @@
-import Wowii.Encode
+module
+
+public import Wowii.Encode
+
+@[expose] public section
+
 open Wowii402
 
 /-- Writes one DIMACS file per case into `cnf/`. -/

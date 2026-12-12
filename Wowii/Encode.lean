@@ -1,4 +1,9 @@
-/-
+module
+
+public import Mathlib.Data.List.Sublists
+public import Wowii.Rup
+
+/-!
 CNF saying: "there is a graph on `n` vertices in which `{0, …, t-1}` is totally dominating,
 at most `a` minimum-degree vertices are isolated among the minimum-degree vertices, at most `b`
 vertices have exactly one neighbour of maximum degree, and no set of `2(t+a+b)` vertices is
@@ -7,8 +12,8 @@ vertices have exactly one neighbour of maximum degree, and no set of `2(t+a+b)` 
 Only correctness in one direction is needed (every such graph yields a satisfying assignment),
 so nothing in this file has to be trusted or reviewed for completeness.
 -/
-import Mathlib.Data.List.Sublists
-import Wowii.Rup
+
+@[expose] public section
 
 namespace Wowii402
 

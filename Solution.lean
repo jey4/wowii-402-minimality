@@ -1,4 +1,8 @@
-import Wowii
+module
+
+public import Wowii
+
+@[expose] public section
 
 open SimpleGraph
 

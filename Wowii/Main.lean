@@ -1,9 +1,14 @@
-/-
+module
+
+public import Wowii.Defs
+public import Wowii.Sound
+public import Wowii.Certs
+
+/-!
 There is no counterexample to Written on the Wall II, Conjecture 402, on at most 10 vertices.
 -/
-import Wowii.Defs
-import Wowii.Sound
-import Wowii.Certs
+
+@[expose] public section
 
 namespace Wowii402
 

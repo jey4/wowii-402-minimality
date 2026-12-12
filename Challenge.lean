@@ -1,8 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Order.Lattice.Nat
+module
 
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Lattice.Nat
 
 /-!
 # Statement: the smallest counterexample to Written on the Wall II, Conjecture 402, has 11 vertices
@@ -20,6 +21,9 @@ same commit.
 The theorem says that the inequality holds for every connected graph on 3 to 10 vertices, and that
 it fails for some connected graph on at most 11 vertices.
 -/
+
+
+@[expose] public section
 
 namespace SimpleGraph
 

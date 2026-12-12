@@ -1,7 +1,9 @@
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Order.Lattice.Nat
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Lattice.Nat
 
 /-!
 # Total domination and `k`-domination
@@ -13,6 +15,9 @@ Apache-2.0), as are the two lemmas `kDominationNumber_le_of_isKDominating` and
 `kDominationNumber_le_card`. They are copied rather than imported because formal-conjectures
 pins Lean v4.33.1.
 -/
+
+
+@[expose] public section
 
 namespace SimpleGraph
 

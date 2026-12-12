@@ -1,11 +1,17 @@
-/-
+module
+
+public import Wowii.Encode
+public meta import Wowii.Encode
+public meta import Lean.Elab.Command
+
+/-!
 Loads the certificates from `certs/` and lets the **kernel** check each of them.
 No `native_decide`: every check is `Eq.refl true`, verified by kernel reduction.
 
 The meta code below is untrusted: it only builds literal data and states the facts to check.
 -/
-import Lean
-import Wowii.Encode
+
+@[expose] public section
 
 open Lean Elab Command Meta
 
@@ -20,6 +26,16 @@ def AllUnsat (l : List (Nat × Nat × Nat × Nat)) : Prop := ∀ p ∈ l, Unsat 
 theorem forall_mem_cons_of {α} {P : α → Prop} {a : α} {l : List α} (h : P a)
     (t : ∀ x ∈ l, P x) : ∀ x ∈ a :: l, P x :=
   List.forall_mem_cons.mpr ⟨h, t⟩
+
+end Wowii402
+
+end
+
+meta section
+
+open Lean Elab Command Meta
+
+namespace Wowii402
 
 private structure Row where
   key : Nat
@@ -145,6 +161,14 @@ elab "load_certificates" : command => do
     -- the kernel also checks that the explicit list is `cases`
     let type ← mkAppM ``AllUnsat #[mkConst ``cases]
     addDecl <| .thmDecl { name := `Wowii402.unsat_all, levelParams := [], type, value := pf }
+
+end Wowii402
+
+end
+
+@[expose] public section
+
+namespace Wowii402
 
 set_option maxRecDepth 100000 in
 load_certificates

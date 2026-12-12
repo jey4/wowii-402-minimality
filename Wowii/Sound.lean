@@ -1,8 +1,13 @@
-/-
+module
+
+public import Mathlib
+public import Wowii.Encode
+
+/-!
 Every graph with the stated properties yields a satisfying assignment of `encode n t a b`.
 -/
-import Mathlib
-import Wowii.Encode
+
+@[expose] public section
 
 namespace Wowii402
 

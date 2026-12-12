@@ -1,10 +1,15 @@
-/-
+module
+
+/-!
 A tiny reverse-unit-propagation (RUP / LRAT without RAT steps) checker, meant to be run by the
 kernel, together with its soundness proof. Nothing here depends on graphs or on Mathlib tactics
 at run time: only `Nat` bit operations (GMP-accelerated in the kernel), lists and a binary search tree.
 
 A literal is `2 * var + sign`; `sign = 0` is positive.
 -/
+
+@[expose] public section
+
 namespace Rup
 
 abbrev Clause := List Nat

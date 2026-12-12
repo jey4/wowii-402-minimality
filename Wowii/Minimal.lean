@@ -1,8 +1,13 @@
-/-
+module
+
+public import Wowii.Main
+
+/-!
 11 is the smallest order of a counterexample to WOWII Conjecture 402.
 The 11-vertex graph is the one from google-deepmind/formal-conjectures issue #10209.
 -/
-import Wowii.Main
+
+@[expose] public section
 
 namespace Wowii402
 
