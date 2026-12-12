@@ -1,3 +1,13 @@
+<p align="center"><img src="assets/banner.png" alt="WOWII Conjecture 402: the smallest counterexample has 11 vertices" width="100%"></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Lean-v4.35.0--rc2-2ec4b6" alt="Lean v4.35.0-rc2">
+  <img src="https://img.shields.io/badge/sorry-0-2ec4b6" alt="0 sorry">
+  <img src="https://img.shields.io/badge/axioms-propext%20%C2%B7%20choice%20%C2%B7%20Quot.sound-9b5de5" alt="standard axioms only">
+  <img src="https://img.shields.io/badge/native__decide-none-9b5de5" alt="no native_decide">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-8a93a6" alt="Apache-2.0">
+</p>
+
 # WOWII Conjecture 402: the smallest counterexample has 11 vertices
 
 Conjecture 402 of *Written on the Wall II* (Graffiti.pc) claims that every connected graph `G` on
@@ -20,6 +30,8 @@ The inequality is verbatim the one in
 `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`. There is no
 `native_decide`: every certificate is checked by the Lean kernel.
 
+![The 11-vertex counterexample: total domination number 2, 2-domination number 5](assets/g11.png)
+
 ## Prior work
 
 The conjecture was disproved before this project:
@@ -31,6 +43,8 @@ counterexample has at most 10 vertices.
 
 ## Method
 
+![Proof pipeline: graph, CNF formulas, CaDiCaL, LRAT certificates, RUP checker in the Lean kernel](assets/method.png)
+
 The graphs are not enumerated. "There is a counterexample on n vertices" is written as a CNF
 formula over edge variables.
 
@@ -41,6 +55,16 @@ formula over edge variables.
    lexicographically minimal under transpositions of neighbouring vertices.
 4. The resulting 30 formulas (n = 5..10) are unsatisfiable. CaDiCaL produces LRAT proofs, and a
    reverse-unit-propagation checker, proved sound in Lean, re-checks them in the kernel.
+
+| n | formulas | certificate steps |
+|---|---|---|
+| 5 | 1 | 13 |
+| 6 | 1 | 161 |
+| 7 | 4 | 566 |
+| 8 | 4 | 1 967 |
+| 9 | 10 | 7 804 |
+| 10 | 10 | 26 155 |
+| **total** | **30** | **36 666** |
 
 Only one direction of the encoding is proved (every counterexample gives a satisfying
 assignment), so the completeness of the encoding needs no review. Connectivity is used only to
