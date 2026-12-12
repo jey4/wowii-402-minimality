@@ -38,8 +38,11 @@ The conjecture was disproved before this project:
 [formal-conjectures issue #10209](https://github.com/google-deepmind/formal-conjectures/issues/10209)
 gives the 11-vertex counterexample used here (`Wowii/Minimal.lean`) and reports a computer search
 through 10 vertices, and K. Basmacı ([doi:10.5281/zenodo.25019831](https://doi.org/10.5281/zenodo.25019831))
-gives a larger counterexample family. What is new here is a kernel-checked proof that no
-counterexample has at most 10 vertices.
+gives a larger counterexample family. This project formalizes the counterexample from #10209 and
+adds a proof, checked in the Lean kernel, that no counterexample has at most 10 vertices; that
+search was previously reported only as an unverified computation. We searched formal-conjectures,
+Zenodo, arXiv and the web and found no earlier formal proof of this bound, but we cannot rule one
+out, so priority is unknown.
 
 ## Method
 

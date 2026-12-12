@@ -22,13 +22,6 @@ classification:
   msc2020: ["05C69", "68V15"]
 
 sources:
-  - title: "Kernel-checked SAT certificates for small counterexamples to WOWII Conjecture 402"
-    type: original-proof
-    relationship: other
-    note: >-
-      The minimality proof (no counterexample on at most 10 vertices, checked in the Lean kernel)
-      is presented first by this formalization. The 11-vertex counterexample and an unverified
-      exhaustive search through 10 vertices were published before, see the next sources.
   - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
     authors:
       - "Ermelinda DeLaViña"
@@ -42,10 +35,14 @@ sources:
       - "benjaminsenk"
     type: web post
     location: "https://github.com/google-deepmind/formal-conjectures/issues/10209"
-    relationship: background
+    relationship: formalizes
     note: >-
-      Source of the 11-vertex counterexample used in Wowii/Minimal.lean, and of an earlier
-      computer search (not formally verified) reporting no counterexample on at most 10 vertices.
+      Source of the 11-vertex counterexample, which this project formalizes in Wowii/Minimal.lean
+      to prove that the bound is attained. The issue also reports a computer search (not formally
+      verified) finding no counterexample on at most 10 vertices. The exclusion of counterexamples
+      on at most 10 vertices is proved separately in this project, by SAT certificates checked in
+      the Lean kernel (Wowii/Rup.lean, Wowii/Encode.lean, Wowii/Sound.lean, Wowii/Certs.lean,
+      Wowii/Main.lean).
     license: "unknown"
     author_endorsement: not-contacted
   - title: "Disproofs and Formal Verifications of Written on the Wall II Conjectures 381, 402, and 422b"
