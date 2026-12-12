@@ -1,0 +1,86 @@
+# WOWII Conjecture 402: the smallest counterexample has 11 vertices
+
+Conjecture 402 of *Written on the Wall II* (Graffiti.pc) claims that every connected graph `G` on
+`n > 2` vertices satisfies
+
+    γ₂(G) ≤ 2 · (isolates(G[A_δ]) + |{v : |N(v) ∩ A_Δ| = 1}| + γₜ(G)),
+
+where γ₂ is the 2-domination number, γₜ the total domination number, and A_δ, A_Δ the vertices of
+minimum and maximum degree.
+
+## What is proved
+
+`Wowii402.conjecture402_minimal_order` (`Challenge.lean`, proved in `Solution.lean`):
+
+* the inequality holds for every connected graph on 3 to 10 vertices;
+* it fails for a connected graph on 11 vertices.
+
+The inequality is verbatim the one in
+[google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/4b7f4eea89c40e7bcb940da6d0e40c176664767d/FormalConjectures/WrittenOnTheWallII/GraphConjecture402.lean).
+`#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`. There is no
+`native_decide`: every certificate is checked by the Lean kernel.
+
+## Prior work
+
+The conjecture was disproved before this project:
+[formal-conjectures issue #10209](https://github.com/google-deepmind/formal-conjectures/issues/10209)
+gives the 11-vertex counterexample used here (`Wowii/Minimal.lean`) and reports a computer search
+through 10 vertices, and K. Basmacı ([doi:10.5281/zenodo.25019831](https://doi.org/10.5281/zenodo.25019831))
+gives a larger counterexample family. What is new here is a kernel-checked proof that no
+counterexample has at most 10 vertices.
+
+## Method
+
+The graphs are not enumerated. "There is a counterexample on n vertices" is written as a CNF
+formula over edge variables.
+
+1. A counterexample needs γ₂ > 2(i + m + γₜ) and n ≤ 10, so t + i + m ≤ 4 with t = γₜ.
+2. No lower bound on γₜ is needed: it suffices to require a total dominating set of size t and
+   no 2-dominating set of size 2(t + i + m).
+3. Symmetry breaking: the total dominating set comes first, and the adjacency matrix is
+   lexicographically minimal under transpositions of neighbouring vertices.
+4. The resulting 30 formulas (n = 5..10) are unsatisfiable. CaDiCaL produces LRAT proofs, and a
+   reverse-unit-propagation checker, proved sound in Lean, re-checks them in the kernel.
+
+Only one direction of the encoding is proved (every counterexample gives a satisfying
+assignment), so the completeness of the encoding needs no review. Connectivity is used only to
+get a total dominating set.
+
+## Files
+
+* `Challenge.lean` — the statement, with the definitions copied verbatim from formal-conjectures.
+* `Solution.lean` — the same theorem, proved.
+* `Wowii/Defs.lean` — the copied definitions.
+* `Wowii/Rup.lean` — the RUP checker and its soundness proof (independent of graphs).
+* `Wowii/Encode.lean` — the formulas.
+* `Wowii/Sound.lean` — every such graph gives a satisfying assignment.
+* `Wowii/Certs.lean` — loads `certs/` and lets the kernel check them.
+* `Wowii/Main.lean` — from an arbitrary graph to a relabelled graph on `Fin n`.
+* `Wowii/Minimal.lean` — the 11-vertex counterexample and the combined theorem.
+
+`gen_certs.py` and the meta code in `Certs.lean` only produce data and need not be trusted.
+
+## Build
+
+    lake exe cache get
+    lake build
+
+On a 2-core machine, checking the certificates (`Wowii.Certs`) takes about 11 minutes and the whole
+build about 17 minutes. `lake env leanchecker Wowii.Certs` takes about 9 minutes; run
+`leanchecker` on one module at a time, since all modules together need more than 7 GB of memory.
+
+## Regenerating the certificates
+
+    lake build export && ./.lake/build/bin/export && python3 gen_certs.py
+
+Lake does not track `certs/`; after regenerating, delete `.lake/build/lib/lean/Wowii/Certs.*`.
+
+## Limitations
+
+This is not a library for an arbitrary decidable property. A new property needs its own encoding
+and soundness lemma; `Rup.lean` and the symmetry breaking carry over.
+
+## Author
+
+Ivan Chupryna. ML tools were used to automate data processing and computations. Claude
+(Anthropic) helped review the proof, port it to Lean v4.35.0-rc2 and write the documentation.

@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The smallest counterexample to Written on the Wall II, Conjecture 402, has 11 vertices"
+  description: >-
+    Graffiti.pc Conjecture 402 (Written on the Wall II) states that every connected graph on more
+    than two vertices satisfies gamma_2(G) <= 2 (isolates(G[A_min]) + |{v : |N(v) ∩ A_max| = 1}| +
+    gamma_t(G)). This project proves in Lean, with only the standard axioms and without
+    native evaluation, that the inequality holds for every connected graph on 3 to 10 vertices and
+    fails for an 11-vertex graph. The case of at most 10 vertices is reduced to 30 propositional
+    formulas whose unsatisfiability is shown by LRAT certificates from CaDiCaL, re-checked by a
+    reverse-unit-propagation checker that runs in the Lean kernel and is proved sound in Lean.
+  authors:
+    - "Ivan Chupryna"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ivan Chupryna"
+
+classification:
+  arxiv: ["math.CO", "cs.LO"]
+  msc2020: ["05C69", "68V15"]
+
+sources:
+  - title: "Kernel-checked SAT certificates for small counterexamples to WOWII Conjecture 402"
+    type: original-proof
+    relationship: other
+    note: >-
+      The minimality proof (no counterexample on at most 10 vertices, checked in the Lean kernel)
+      is presented first by this formalization. The 11-vertex counterexample and an unverified
+      exhaustive search through 10 vertices were published before, see the next sources.
+  - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
+    authors:
+      - "Ermelinda DeLaViña"
+    type: web post
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: background
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "WOWII Conjecture 402 is false (counterexample on 11 vertices), formal-conjectures issue #10209"
+    authors:
+      - "benjaminsenk"
+    type: web post
+    location: "https://github.com/google-deepmind/formal-conjectures/issues/10209"
+    relationship: background
+    note: >-
+      Source of the 11-vertex counterexample used in Wowii/Minimal.lean, and of an earlier
+      computer search (not formally verified) reporting no counterexample on at most 10 vertices.
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Disproofs and Formal Verifications of Written on the Wall II Conjectures 381, 402, and 422b"
+    authors:
+      - "Kaan Basmacı"
+    type: preprint
+    location: "https://doi.org/10.5281/zenodo.25019831"
+    relationship: background
+    note: "An earlier disproof of Conjecture 402 with a larger counterexample family."
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Counting graphs up to isomorphism from model counting certificates in Lean (Fichte and Szeider, count-catcher)"
+    type: preprint
+    location: "https://arxiv.org/abs/2610.36196"
+    relationship: background
+    note: "Related use of solver certificates for finite graph statements in Lean."
+    license: "unknown"
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/4b7f4eea89c40e7bcb940da6d0e40c176664767d/FormalConjectures/WrittenOnTheWallII/GraphConjecture402.lean"
+    relationship: builds-on
+    note: >-
+      Google DeepMind's formal-conjectures (commit 4b7f4eea89c40e7bcb940da6d0e40c176664767d)
+      supplied the Lean statement of Conjecture 402 and the definitions IsTotalDominating,
+      IsTotalNDominatingSet, totalDominationNumber, IsKDominating and kDominationNumber, with two
+      basic lemmas, copied verbatim into Challenge.lean and Wowii/Defs.lean because
+      formal-conjectures pins Lean v4.33.1.
+
+status:
+  scope: >-
+    Fully proves, for graphs on a vertex type in Type, that Conjecture 402 as stated in
+    formal-conjectures holds whenever the graph has at most 10 vertices, and fails for one
+    connected graph on 11 vertices.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: copilot
+      models: ["AUTHOR: fill in the ML tools and models used"]
+      framework: "n/a"
+      tool_setup: >-
+        The author designed the method (SAT encoding, symmetry breaking, the parameter bound and
+        the kernel-checked RUP checker) and wrote the formalization. ML tools were used to
+        automate data processing and fast computations.
+      cost:
+        wall_time: "AUTHOR: fill in"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (Anthropic)"
+      tool_setup: >-
+        Used after the proof was complete, to review it, port it from Lean v4.33.1 to
+        v4.35.0-rc2 (copying the definitions, replacing deprecated names), add the combined
+        minimality theorem, and write this metadata and the README.
+      cost:
+        wall_time: "about two hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud sandbox, 2 CPU cores"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The SAT certificates are produced by CaDiCaL (gen_certs.py) and are untrusted; the Lean
+    kernel re-checks every certificate.
+
+fidelity:
+  divergences: >-
+    The definitions of total domination and k-domination are copied verbatim from
+    formal-conjectures; the inequality is the formal-conjectures statement of Conjecture 402.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was compared with the formal-conjectures file. All modules were replayed with
+    leanchecker and the result passes lake comparator --paranoid locally.
+
+alignment:
+  namespace: "Wowii402"
+  statements:
+    - source: "Written on the Wall II, Conjecture 402: minimal order of a counterexample"
+      lean: "Wowii402.conjecture402_minimal_order"
+      module: "Challenge"
+      status: "proved"
+      note: "The conjecture holds on at most 10 vertices and fails on 11 vertices."
+
+acknowledgements: "Mathlib, formal-conjectures (Google DeepMind), CaDiCaL."
