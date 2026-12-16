@@ -6,6 +6,7 @@
   <img src="https://img.shields.io/badge/axioms-propext%20%C2%B7%20choice%20%C2%B7%20Quot.sound-9b5de5" alt="standard axioms only">
   <img src="https://img.shields.io/badge/native__decide-none-9b5de5" alt="no native_decide">
   <img src="https://img.shields.io/badge/license-Apache--2.0-8a93a6" alt="Apache-2.0">
+  <a href="https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000069&version=1"><img src="https://img.shields.io/badge/Palomar-registered%20v1-2ec4b6" alt="Registered in Palomar Registry, version 1"></a>
 </p>
 
 # WOWII Conjecture 402: the smallest counterexample has 11 vertices
