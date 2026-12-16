@@ -1,125 +1,164 @@
-<p align="center"><img src="assets/banner.png" alt="WOWII Conjecture 402: the smallest counterexample has 11 vertices" width="100%"></p>
+<p align="center">
+  <img src="assets/banner.png" alt="WOWII Conjecture 402 — formal minimality proof" width="100%">
+</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Lean-v4.35.0--rc2-2ec4b6" alt="Lean v4.35.0-rc2">
+  <strong>A kernel-checked proof that the smallest counterexample has exactly 11 vertices.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/jey4/wowii-402-minimality/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/jey4/wowii-402-minimality?display_name=tag&color=2ec4b6" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Lean-v4.35.0--rc2-2ec4b6" alt="Lean 4.35.0-rc2">
   <img src="https://img.shields.io/badge/sorry-0-2ec4b6" alt="0 sorry">
-  <img src="https://img.shields.io/badge/axioms-propext%20%C2%B7%20choice%20%C2%B7%20Quot.sound-9b5de5" alt="standard axioms only">
-  <img src="https://img.shields.io/badge/native__decide-none-9b5de5" alt="no native_decide">
-  <img src="https://img.shields.io/badge/license-Apache--2.0-8a93a6" alt="Apache-2.0">
-  <a href="https://doi.org/10.5281/zenodo.25297662"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25297662.svg" alt="DOI"></a>
+  <img src="https://img.shields.io/badge/native__decide-none-9b5de5" alt="No native_decide">
+  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img src="https://img.shields.io/badge/License-Apache--2.0-8a93a6.svg" alt="Apache 2.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25297662"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25297662.svg" alt="Zenodo DOI"></a>
   <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000069"><img src="https://data.palomar-registry.org/badges/PALOMAR-2026-12-14-000069.svg" alt="Palomar registration"></a>
 </p>
 
-# WOWII Conjecture 402: the smallest counterexample has 11 vertices
+<p align="center">
+  <a href="#main-result">Result</a> ·
+  <a href="#proof-strategy">Proof strategy</a> ·
+  <a href="#verification">Verification</a> ·
+  <a href="#reproduce">Reproduce</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
-Conjecture 402 of *Written on the Wall II* (Graffiti.pc) claims that every connected graph `G` on
-`n > 2` vertices satisfies
+---
 
-    γ₂(G) ≤ 2 · (isolates(G[A_δ]) + |{v : |N(v) ∩ A_Δ| = 1}| + γₜ(G)),
+## Main result
 
-where γ₂ is the 2-domination number, γₜ the total domination number, and A_δ, A_Δ the vertices of
-minimum and maximum degree.
+Conjecture 402 of *Written on the Wall II* (Graffiti.pc) states that every connected graph (G) on (n>2) vertices satisfies
 
-## Citation
+[
+\gamma_2(G) \leq 2\left(\operatorname{isolates}(G[A_\delta])+
+\left|\{v:|N(v)\cap A_\Delta|=1\}\right|+\gamma_t(G)\right),
+]
 
-The software is archived on Zenodo. Cite this version:
+where \(\gamma_2\) is the 2-domination number, \(\gamma_t\) is the total domination number, and \(A_\delta,A_\Delta\) are the minimum- and maximum-degree vertex sets.
 
-> Ivan Chupryna. (2026). *A Kernel-Checked Minimality Proof for the Smallest Counterexample to WOWII Conjecture 402* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25297663
+This project formalizes the exact minimum order of a counterexample.
 
-- Version DOI: [10.5281/zenodo.25297663](https://doi.org/10.5281/zenodo.25297663)
-- Concept DOI (all versions): [10.5281/zenodo.25297662](https://doi.org/10.5281/zenodo.25297662)
+| Graph order | Result |
+|:--:|:--|
+| 3–10 | The inequality holds for every connected graph. |
+| **11** | **A connected counterexample exists.** |
 
-## What is proved
+**Conclusion:** the smallest counterexample has exactly **11 vertices**.
 
-`Wowii402.conjecture402_minimal_order` (`Challenge.lean`, proved in `Solution.lean`):
+The main theorem is `Wowii402.conjecture402_minimal_order`.
 
-* the inequality holds for every connected graph on 3 to 10 vertices;
-* it fails for a connected graph on 11 vertices.
+<p align="center">
+  <img src="assets/g11.png" alt="The 11-vertex counterexample graph" width="78%">
+</p>
+<p align="center"><em>The 11-vertex counterexample used by the formalization.</em></p>
 
-The inequality is verbatim the one in
-[google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/blob/4b7f4eea89c40e7bcb940da6d0e40c176664767d/FormalConjectures/WrittenOnTheWallII/GraphConjecture402.lean).
-`#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`. There is no
-`native_decide`: every certificate is checked by the Lean kernel.
+## Scope and prior work
 
-![The 11-vertex counterexample: total domination number 2, 2-domination number 5](assets/g11.png)
+The 11-vertex counterexample was already reported in [google-deepmind/formal-conjectures, issue #10209](https://github.com/google-deepmind/formal-conjectures/issues/10209). K. Basmacı also gave a larger counterexample family ([Zenodo](https://doi.org/10.5281/zenodo.25019831)).
 
-## Prior work
+**The contribution here is not the discovery of the counterexample.** It is the Lean-kernel-checked proof that no counterexample exists on 3–10 vertices, together with a formalization of the 11-vertex counterexample. The earlier search through 10 vertices was reported as a computation; this project supplies machine-checkable certificates for the minimality bound.
 
-The conjecture was disproved before this project:
-[formal-conjectures issue #10209](https://github.com/google-deepmind/formal-conjectures/issues/10209)
-gives the 11-vertex counterexample used here (`Wowii/Minimal.lean`) and reports a computer search
-through 10 vertices, and K. Basmacı ([doi:10.5281/zenodo.25019831](https://doi.org/10.5281/zenodo.25019831))
-gives a larger counterexample family. This project formalizes the counterexample from #10209 and
-adds a proof, checked in the Lean kernel, that no counterexample has at most 10 vertices; that
-search was previously reported only as an unverified computation. We searched formal-conjectures,
-Zenodo, arXiv and the web and found no earlier formal proof of this bound, but we cannot rule one
-out, so priority is unknown.
+We searched *formal-conjectures*, Zenodo, arXiv and the web and found no earlier formal proof of this bound. Priority is unknown; we do not claim otherwise.
 
-## Method
+## Proof strategy
 
-![Proof pipeline: graph, CNF formulas, CaDiCaL, LRAT certificates, RUP checker in the Lean kernel](assets/method.png)
+Rather than enumerate graphs, the proof encodes the existence of a counterexample as a family of CNF formulas over edge variables.
 
-The graphs are not enumerated. "There is a counterexample on n vertices" is written as a CNF
-formula over edge variables.
+<p align="center">
+  <img src="assets/method.png" alt="Proof pipeline: graph encoding, CNF, CaDiCaL, LRAT certificates, Lean kernel checking" width="92%">
+</p>
 
-1. A counterexample needs γ₂ > 2(i + m + γₜ) and n ≤ 10, so t + i + m ≤ 4 with t = γₜ.
-2. No lower bound on γₜ is needed: it suffices to require a total dominating set of size t and
-   no 2-dominating set of size 2(t + i + m).
-3. Symmetry breaking: the total dominating set comes first, and the adjacency matrix is
-   lexicographically minimal under transpositions of neighbouring vertices.
-4. The resulting 30 formulas (n = 5..10) are unsatisfiable. CaDiCaL produces LRAT proofs, and a
-   reverse-unit-propagation checker, proved sound in Lean, re-checks them in the kernel.
+The argument proceeds as follows:
 
-| n | formulas | certificate steps |
-|---|---|---|
+1. A counterexample with (n\leq 10) would satisfy \(\gamma_t+i+m\leq 4\), where \(i\) and \(m\) are the two other terms in the conjectured bound.
+2. It is enough to require a total dominating set of size \(t\) and the absence of a 2-dominating set of size \(2(t+i+m)\).
+3. Symmetry is reduced by placing the total dominating set first and requiring the adjacency matrix to be lexicographically minimal under transpositions of neighbouring vertices.
+4. For (n=5,\ldots,10), the resulting 30 formulas are shown unsatisfiable. CaDiCaL generates LRAT certificates; a reverse-unit-propagation checker whose soundness is proved in Lean checks them.
+
+### SAT instances and certificates
+
+| Vertices (n) | CNF instances | LRAT certificate steps |
+|:--:|--:|--:|
 | 5 | 1 | 13 |
 | 6 | 1 | 161 |
 | 7 | 4 | 566 |
-| 8 | 4 | 1 967 |
-| 9 | 10 | 7 804 |
-| 10 | 10 | 26 155 |
-| **total** | **30** | **36 666** |
+| 8 | 4 | 1,967 |
+| 9 | 10 | 7,804 |
+| 10 | 10 | 26,155 |
+| **Total** | **30** | **36,666** |
 
-Only one direction of the encoding is proved (every counterexample gives a satisfying
-assignment), so the completeness of the encoding needs no review. Connectivity is used only to
-get a total dominating set.
+Only one direction of the encoding is needed and proved: every counterexample gives a satisfying assignment. Consequently, completeness of the encoding is not required for the minimality argument. Connectivity is used only to obtain a total dominating set.
 
-## Files
+## Verification
 
-* `Challenge.lean` — the statement, with the definitions copied verbatim from formal-conjectures.
-* `Solution.lean` — the same theorem, proved.
-* `Wowii/Defs.lean` — the copied definitions.
-* `Wowii/Rup.lean` — the RUP checker and its soundness proof (independent of graphs).
-* `Wowii/Encode.lean` — the formulas.
-* `Wowii/Sound.lean` — every such graph gives a satisfying assignment.
-* `Wowii/Certs.lean` — loads `certs/` and lets the kernel check them.
-* `Wowii/Main.lean` — from an arbitrary graph to a relabelled graph on `Fin n`.
-* `Wowii/Minimal.lean` — the 11-vertex counterexample and the combined theorem.
+The certificates are checked by Lean, not trusted as external solver output.
 
-`gen_certs.py` and the meta code in `Certs.lean` only produce data and need not be trusted.
+- **Lean:** `v4.35.0-rc2`
+- **Proof certificates:** LRAT, generated by CaDiCaL
+- **Checker:** a reverse-unit-propagation checker with its soundness theorem proved in Lean
+- **Kernel:** the Lean kernel checks the resulting proof terms
+- **Axioms reported by `#print axioms`:** `propext`, `Classical.choice`, `Quot.sound`
+- **No `native_decide`; no `sorry`.**
 
-## Build
+The certificate generator and meta-level code produce data; they are not part of the trusted proof.
 
-    lake exe cache get
-    lake build
+## Repository structure
 
-On a 2-core machine, checking the certificates (`Wowii.Certs`) takes about 11 minutes and the whole
-build about 17 minutes. `lake env leanchecker Wowii.Certs` takes about 9 minutes; run
-`leanchecker` on one module at a time, since all modules together need more than 7 GB of memory.
+| Path | Purpose |
+|---|---|
+| `Challenge.lean` | Original conjecture statement and definitions |
+| `Solution.lean` | Main theorem proof |
+| `Wowii/Defs.lean` | Graph-theoretic definitions |
+| `Wowii/Encode.lean` | CNF encoding |
+| `Wowii/Sound.lean` | Soundness: counterexamples yield satisfying assignments |
+| `Wowii/Rup.lean` | RUP checker and Lean soundness proof |
+| `Wowii/Certs.lean` | Certificate loading and kernel checking |
+| `Wowii/Main.lean` | Reduction to finite labelled graphs |
+| `Wowii/Minimal.lean` | Counterexample and combined minimality theorem |
+| `certs/` | LRAT proof certificates |
+| `gen_certs.py` | Certificate-generation script |
 
-## Regenerating the certificates
+## Reproduce
 
-    lake build export && ./.lake/build/bin/export && python3 gen_certs.py
+Requirements: the Lean toolchain specified in `lean-toolchain` and Lake.
 
-Lake does not track `certs/`; after regenerating, delete `.lake/build/lib/lean/Wowii/Certs.*`.
+```bash
+lake exe cache get
+lake build
+```
+
+On a 2-core machine, checking the certificates (`Wowii.Certs`) takes about 11 minutes and the full build about 17 minutes. Running `lake env leanchecker Wowii.Certs` takes about 9 minutes.
+
+Run `leanchecker` on one module at a time: checking all modules together may require more than 7 GB of memory.
+
+### Regenerate certificates
+
+```bash
+lake build export && ./.lake/build/bin/export && python3 gen_certs.py
+```
+
+Lake does not track `certs/`. After regenerating, delete `.lake/build/lib/lean/Wowii/Certs.*`.
 
 ## Limitations
 
-This is not a library for an arbitrary decidable property. A new property needs its own encoding
-and soundness lemma; `Rup.lean` and the symmetry breaking carry over.
+This is not a general-purpose library for arbitrary decidable graph properties. A new property requires its own encoding and soundness lemma. The RUP checker and symmetry-breaking machinery are reusable.
 
-## Author
+## Citation
 
-Ivan Chupryna. The author's own scripts, including an ML-based method of his own, automated data
-processing and enumeration. Claude
-(Anthropic) helped review the proof, port it to Lean v4.35.0-rc2 and write the documentation.
+The software is archived on Zenodo.
+
+**Version 1.0.0**
+
+> Chupryna, I. (2026). *A Kernel-Checked Minimality Proof for the Smallest Counterexample to WOWII Conjecture 402* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25297663
+
+- Version DOI: [10.5281/zenodo.25297663](https://doi.org/10.5281/zenodo.25297663)
+- Concept DOI (all versions): [10.5281/zenodo.25297662](https://doi.org/10.5281/zenodo.25297662)
+- GitHub release: [v1.0.0](https://github.com/jey4/wowii-402-minimality/releases/tag/v1.0.0)
+- Palomar registry: [PALOMAR-2026-12-14-000069](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000069)
+
+## Author and acknowledgements
+
+**Ivan Chupryna** · [ORCID](https://orcid.org/0009-0008-7473-4601)
+
+The author's scripts, including an ML-based method, automated data processing and enumeration. Claude (Anthropic) assisted with proof review, porting to Lean v4.35.0-rc2 and documentation.
