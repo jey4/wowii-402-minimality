@@ -6,6 +6,7 @@
   <img src="https://img.shields.io/badge/axioms-propext%20%C2%B7%20choice%20%C2%B7%20Quot.sound-9b5de5" alt="standard axioms only">
   <img src="https://img.shields.io/badge/native__decide-none-9b5de5" alt="no native_decide">
   <img src="https://img.shields.io/badge/license-Apache--2.0-8a93a6" alt="Apache-2.0">
+  <a href="https://doi.org/10.5281/zenodo.25297662"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25297662.svg" alt="DOI"></a>
   <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-14-000069"><img src="https://data.palomar-registry.org/badges/PALOMAR-2026-12-14-000069.svg" alt="Palomar registration"></a>
 </p>
 
@@ -18,6 +19,15 @@ Conjecture 402 of *Written on the Wall II* (Graffiti.pc) claims that every conne
 
 where γ₂ is the 2-domination number, γₜ the total domination number, and A_δ, A_Δ the vertices of
 minimum and maximum degree.
+
+## Citation
+
+The software is archived on Zenodo. Cite this version:
+
+> Ivan Chupryna. (2026). *A Kernel-Checked Minimality Proof for the Smallest Counterexample to WOWII Conjecture 402* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25297663
+
+- Version DOI: [10.5281/zenodo.25297663](https://doi.org/10.5281/zenodo.25297663)
+- Concept DOI (all versions): [10.5281/zenodo.25297662](https://doi.org/10.5281/zenodo.25297662)
 
 ## What is proved
 
